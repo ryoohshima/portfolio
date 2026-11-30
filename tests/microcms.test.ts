@@ -11,6 +11,7 @@ test("fetches all pages, authenticates and maps fields", async () => {
     const url = new URL(String(input));
     offsets.push(url.searchParams.get("offset")!);
     assert.equal(url.origin, "https://example.microcms.io");
+    assert.equal(url.searchParams.get("orders"), "-createdAt");
     assert.equal(new Headers(init?.headers).get("X-MICROCMS-API-KEY"), "test-key");
     return Response.json({ contents: [{ ...project, id: offsets.length === 1 ? "one" : "two" }], totalCount: 2 });
   };
