@@ -65,6 +65,7 @@ export async function fetchProjects(serviceDomain: string, apiKey: string): Prom
   do {
     const endpoint = new URL(`https://${serviceDomain}.microcms.io/api/v1/projects`);
     endpoint.searchParams.set("limit", "100");
+    endpoint.searchParams.set("orders", "-createdAt");
     endpoint.searchParams.set("offset", String(projects.length));
     const response = await fetch(endpoint, {
       headers: { "X-MICROCMS-API-KEY": apiKey },

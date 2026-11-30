@@ -27,7 +27,7 @@ async function getProjectImage(slug: string) {
 const projects = await getProjects();
 
 const projectsWithImages = await Promise.all(
-  projects.map(async (project) => ({
+  (standalone ? projects : projects.slice(0, 3)).map(async (project) => ({
     ...project,
     localImage: await getProjectImage(project.slug),
   }))
