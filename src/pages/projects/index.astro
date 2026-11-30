@@ -1,0 +1,15 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Projects from "@/components/Projects.astro";
+---
+
+<Layout title="Projects | Portfolio" description="これまでに制作・開発に携わったプロジェクトの一覧です。">
+  <main class="min-h-screen pt-24 pb-20">
+    <div class="max-w-4xl mx-auto px-4">
+      <a href="/" class="inline-flex items-center gap-2 mb-8 hover:text-slate-100" transition:animate="none">
+        ← Back
+      </a>
+      <Projects standalone />
+    </div>
+  </main>
+</Layout>
