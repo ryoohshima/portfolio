@@ -133,7 +133,7 @@ git push origin v1.0.0
 **Ryo Ohshima** - FE Engineer
 
 - GitHub: [@Ryo-Ohshima](https://github.com/Ryo-Ohshima)
-- X: [@Ryo_Ohshima_](https://x.com/Ryo_Ohshima_)
+- X: [@ryoohshima_](https://x.com/ryoohshima_)
 - LinkedIn: [龍 大島](https://www.linkedin.com/in/龍-大島-178625351/)
 
 ## License
