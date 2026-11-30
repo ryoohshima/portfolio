@@ -2,7 +2,7 @@
 import { fade, slide } from "astro:transitions";
 import { Image } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
-import { projects, getProjectBySlug } from "@/data/projects";
+import { getProjects, type Project } from "@/data/projects";
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
   "@/assets/images/projects/*.{png,jpg,jpeg,webp}"
@@ -17,20 +17,20 @@ async function getProjectImage(slug: string) {
   return null;
 }
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const projects = await getProjects();
   return projects.map((project) => ({
     params: { slug: project.slug },
+    props: { project },
   }));
 }
 
-const { slug } = Astro.params;
-const project = getProjectBySlug(slug);
-
-if (!project) {
-  return Astro.redirect("/404");
+interface Props {
+  project: Project;
 }
 
-const projectImage = await getProjectImage(slug);
+const { project } = Astro.props;
+const projectImage = await getProjectImage(project.slug);
 ---
 
 <Layout title={`${project.title} | Portfolio`} description={project.description}>
@@ -38,7 +38,7 @@ const projectImage = await getProjectImage(slug);
     <div class="max-w-4xl mx-auto px-4">
       <!-- 戻るリンク -->
       <a
-        href="/#projects"
+        href="/projects"
         class="inline-flex items-center gap-2 mb-8 hover:text-slate-100"
         transition:animate="none"
       >
@@ -50,7 +50,9 @@ const projectImage = await getProjectImage(slug);
         class="w-full aspect-video bg-slate-800 rounded-2xl mb-8 overflow-hidden"
         transition:name={`project-image-${project.slug}`}
       >
-        {projectImage ? (
+        {project.image ? (
+          <img src={project.image.url} alt={project.title} width="1200" height="675" class="w-full h-full object-cover" />
+        ) : projectImage ? (
           <Image
             src={projectImage}
             alt={project.title}
@@ -87,7 +89,7 @@ const projectImage = await getProjectImage(slug);
 
       <!-- 説明文（fadeアニメーション） -->
       <p
-        class="text-lg text-slate-300 mb-8 leading-relaxed"
+        class="text-lg text-slate-300 mb-8 leading-relaxed whitespace-pre-line"
         transition:animate={fade({ duration: "0.4s" })}
       >
         {project.longDescription || project.description}

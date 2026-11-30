@@ -1,7 +1,15 @@
 ---
 import { fade, slide } from "astro:transitions";
 import { Image } from "astro:assets";
-import { projects } from "@/data/projects";
+import { getProjects } from "@/data/projects";
+
+interface Props {
+  standalone?: boolean;
+}
+
+const { standalone = false } = Astro.props;
+const Heading = standalone ? "h1" : "h2";
+const CardHeading = standalone ? "h2" : "h3";
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
   "@/assets/images/projects/*.{png,jpg,jpeg,webp}"
@@ -16,10 +24,12 @@ async function getProjectImage(slug: string) {
   return null;
 }
 
+const projects = await getProjects();
+
 const projectsWithImages = await Promise.all(
   projects.map(async (project) => ({
     ...project,
-    image: await getProjectImage(project.slug),
+    localImage: await getProjectImage(project.slug),
   }))
 );
 ---
@@ -27,18 +37,18 @@ const projectsWithImages = await Promise.all(
 <section
   id="projects"
   aria-labelledby="projects-title"
-  class="py-20"
+  class={standalone ? undefined : "py-20"}
   transition:animate={fade({ duration: "0.3s" })}
 >
-  <div class="max-w-6xl mx-auto px-4">
-    <h2
+  <div class={standalone ? undefined : "max-w-6xl mx-auto px-4"}>
+    <Heading
       id="projects-title"
       class="text-3xl font-bold mb-12 text-center"
       transition:animate={slide({ duration: "0.4s" })}
     >
       PROJECTS
       <span class="block w-12 h-1 bg-amber-400 mx-auto mt-4 rounded-full"></span>
-    </h2>
+    </Heading>
     <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {
         projectsWithImages.map((project, index) => (
@@ -51,9 +61,11 @@ const projectsWithImages = await Promise.all(
                   class="w-full aspect-video bg-slate-800 overflow-hidden"
                   transition:name={`project-image-${project.slug}`}
                 >
-                  {project.image ? (
+                  {project.image?.url ? (
+                    <img src={project.image.url} alt={project.title} width="1200" height="675" loading="lazy" class="w-full h-full object-cover" />
+                  ) : project.localImage ? (
                     <Image
-                      src={project.image}
+                      src={project.localImage}
                       alt={project.title}
                       class="w-full h-full object-cover"
                     />
@@ -64,12 +76,12 @@ const projectsWithImages = await Promise.all(
                   )}
                 </div>
                 <div class="p-6">
-                  <h3
+                  <CardHeading
                     class="text-xl font-semibold mb-2"
                     transition:name={`project-title-${project.slug}`}
                   >
                     {project.title}
-                  </h3>
+                  </CardHeading>
                   <p class="text-sm mb-4">{project.description}</p>
                   {project.tags && (
                     <ul class="flex flex-wrap gap-2 mb-4">
@@ -97,5 +109,12 @@ const projectsWithImages = await Promise.all(
         ))
       }
     </ul>
+    {!standalone && (
+      <div class="mt-10 text-center">
+        <a href="/projects" class="inline-block px-6 py-3 border border-slate-700 rounded-lg hover:bg-slate-800 transition-colors">
+          View All Projects →
+        </a>
+      </div>
+    )}
   </div>
 </section>

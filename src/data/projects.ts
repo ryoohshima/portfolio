@@ -1,3 +1,5 @@
+import { fetchProjects } from "./microcms";
+
 export interface Project {
   slug: string;
   title: string;
@@ -6,9 +8,10 @@ export interface Project {
   url?: string;
   github?: string;
   tags?: string[];
+  image?: { url: string };
 }
 
-export const projects: Project[] = [
+const localProjects: Project[] = [
   {
     slug: "global-saiyo-lab",
     title: "外国人材採用ラボ",
@@ -38,6 +41,12 @@ export const projects: Project[] = [
   },
 ];
 
-export function getProjectBySlug(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
+export async function getProjects(): Promise<Project[]> {
+  const serviceId = import.meta.env.MICROCMS_SERVICE_ID;
+  const apiKey = import.meta.env.MICROCMS_API_KEY;
+  if (!serviceId && !apiKey) return localProjects;
+  if (!serviceId || !apiKey) {
+    throw new Error("Set both MICROCMS_SERVICE_ID and MICROCMS_API_KEY");
+  }
+  return fetchProjects(serviceId, apiKey);
 }
