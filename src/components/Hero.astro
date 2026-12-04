@@ -54,12 +54,12 @@ const profile = {
     animation:
       typing 2s steps(11) 0.5s forwards,
       blink 0.7s step-end infinite;
-    width: 0;
+    clip-path: inset(0 100% 0 0);
   }
 
   @keyframes typing {
     to {
-      width: 12ch;
+      clip-path: inset(0);
     }
   }
 
