@@ -31,9 +31,3 @@ export const experiences: Experience[] = [
     description: "記事のライティングやサイトのマネタイズ、企画、取材など",
   },
 ];
-
-export const iconDescription = {
-  title: "Profile Icon",
-  description:
-    "イニシャルと我が家に伝わる家紋、自分の名前を組み合わせてシンプルでもモダンなデザインをコンセプトに作成しました。",
-};

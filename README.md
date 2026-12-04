@@ -18,16 +18,12 @@ FEエンジニア 大島 龍 のポートフォリオサイトです。
 - **タイピングアニメーション** - Heroセクションの職種表示
 - **パーティクル背景** - CSS アニメーションによる動的な背景
 - **レスポンシブデザイン** - モバイル・タブレット・デスクトップ対応
-- **OGP画像** - SNSシェア用の画像生成
 - **SSG** - 静的サイト生成による高速なページ読み込み
 
 ## Project Structure
 
 ```
 /
-├── public/
-│   ├── favicon.svg
-│   └── og-image.png
 ├── src/
 │   ├── assets/
 │   │   └── images/
@@ -46,7 +42,6 @@ FEエンジニア 大島 龍 のポートフォリオサイトです。
 │   └── pages/
 │       ├── index.astro
 │       ├── about.astro
-│       ├── icon.astro
 │       └── projects/
 │           └── [slug].astro     # プロジェクト詳細ページ
 ├── astro.config.mjs

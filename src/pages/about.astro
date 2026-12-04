@@ -1,7 +1,6 @@
 ---
 import { fade, slide } from "astro:transitions";
 import Layout from "@/layouts/Layout.astro";
-import profileSvg from "@/assets/images/profile_white.svg?raw";
 import { profile, experiences } from "@/data/about";
 ---
 
@@ -22,9 +21,6 @@ import { profile, experiences } from "@/data/about";
         class="flex flex-col md:flex-row items-center gap-8 mb-16"
         transition:animate={fade({ duration: "0.3s" })}
       >
-        <div class="w-32 h-32 text-slate-300 [&_svg]:w-full [&_svg]:h-full [&_path]:fill-current">
-          <Fragment set:html={profileSvg} />
-        </div>
         <div class="text-center md:text-left">
           <h1 class="text-4xl md:text-5xl font-bold mb-2">{profile.name}</h1>
           <p class="text-lg tracking-widest text-slate-400">{profile.title}</p>

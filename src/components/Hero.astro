@@ -1,6 +1,5 @@
 ---
 import { fade, slide } from "astro:transitions";
-import profileSvg from "@/assets/images/profile_white.svg?raw";
 
 const profile = {
   name: "Ryo Ohshima",
@@ -42,14 +41,6 @@ const profile = {
         About Me →
       </a>
     </div>
-    <a
-      href="/icon"
-      class="flex-shrink-0 w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72 text-slate-300 [&_svg]:w-full [&_svg]:h-full [&_path]:fill-current hover:text-slate-100 hover:scale-105 hover:-translate-y-2 hover:drop-shadow-[0_20px_40px_rgba(255,255,255,0.25)] transition-all duration-300"
-      transition:name="profile-icon"
-      aria-label={`${profile.name}のプロフィールアイコン`}
-    >
-      <Fragment set:html={profileSvg} />
-    </a>
   </div>
 </section>
 
