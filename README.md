@@ -129,7 +129,7 @@ git push origin v1.0.0
 
 - GitHub: [@Ryo-Ohshima](https://github.com/Ryo-Ohshima)
 - X: [@ryoohshima_](https://x.com/ryoohshima_)
-- LinkedIn: [龍 大島](https://www.linkedin.com/in/龍-大島-178625351/)
+- LinkedIn: [龍 大島](https://www.linkedin.com/in/ryo-ohshima-71b3a5454?trk=contact-info)
 
 ## License
 
