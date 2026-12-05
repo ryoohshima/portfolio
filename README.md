@@ -127,7 +127,7 @@ git push origin v1.0.0
 
 **Ryo Ohshima** - FE Engineer
 
-- GitHub: [@Ryo-Ohshima](https://github.com/Ryo-Ohshima)
+- GitHub: [@ryoohshima](https://github.com/ryoohshima)
 - X: [@ryoohshima_](https://x.com/ryoohshima_)
 - LinkedIn: [龍 大島](https://www.linkedin.com/in/ryo-ohshima-71b3a5454?trk=contact-info)
 
