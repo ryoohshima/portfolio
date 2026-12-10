@@ -1,0 +1,59 @@
+{
+  "contentId": "tenmonzukan",
+  "status": "published-verified",
+  "payload": {
+    "title": "喫茶天文図館",
+    "description": "阿佐ヶ谷の喫茶店「喫茶天文図館」の公式サイト。AstroとmicroCMSを使用し、メニュー・写真・お知らせを掲載。",
+    "url": "https://www.tenmonzukan.com/",
+    "skills": [
+      "Astro",
+      "TypeScript",
+      "CSS",
+      "microCMS"
+    ]
+  },
+  "proposedSkills": [
+    "Astro",
+    "TypeScript",
+    "CSS",
+    "microCMS"
+  ],
+  "image": {
+    "localPath": "tasks/project-drafts/tenmonzukan.png",
+    "source": "https://www.tenmonzukan.com/",
+    "kind": "公開トップページのキャプチャ",
+    "deployedLocalPath": "src/assets/images/projects/tenmonzukan.png"
+  },
+  "references": {
+    "site": "https://www.tenmonzukan.com/",
+    "repository": "https://github.com/ryoohshima/tenmonzukan-astro",
+    "repositoryVisibility": "private",
+    "confirmedFiles": [
+      "README.md",
+      "package.json"
+    ],
+    "confirmedArchitecture": "Astroによる静的生成。CSS Modulesを使用し、メニュー・写真・お知らせをmicroCMSからビルド時に取得。Vercelで配信。"
+  },
+  "pending": [
+    "担当範囲を確認し、必要なら説明文に追記する。",
+    "非公開リポジトリのためGitHubリンクはpayloadに含めていない。公開ページへの掲載要否を確認する。"
+  ],
+  "verification": {
+    "verifiedAt": "2026-12-04T22:38:11.434Z",
+    "fields": {
+      "title": true,
+      "description": true,
+      "url": true,
+      "skills": true
+    },
+    "requestedSkillsPersisted": true,
+    "production": {
+      "url": "https://ryoohshima.com/projects/tenmonzukan",
+      "checkedAt": "2026-12-04T22:40:02.774755+00:00",
+      "title": true,
+      "skills": true,
+      "image": true,
+      "homeAndListLinks": true
+    }
+  }
+}

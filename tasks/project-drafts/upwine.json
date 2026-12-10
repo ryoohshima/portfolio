@@ -1,0 +1,60 @@
+{
+  "contentId": "upwine",
+  "status": "published-verified",
+  "payload": {
+    "title": "UNITED PEOPLE WINE",
+    "description": "平和をコンセプトにしたワインのセレクトショップ。Shopifyを使用したECサイト。",
+    "url": "https://upwine.jp/",
+    "skills": [
+      "Shopify",
+      "Liquid",
+      "JavaScript",
+      "CSS"
+    ]
+  },
+  "proposedSkills": [
+    "Shopify",
+    "Liquid",
+    "JavaScript",
+    "CSS"
+  ],
+  "image": {
+    "localPath": "tasks/project-drafts/upwine.png",
+    "source": "https://upwine.jp/cdn/shop/files/upw_7015c0bb-60c0-4e2e-abf8-c0324d018053.jpg?v=1632184149",
+    "kind": "サイトの公開OG画像",
+    "deployedLocalPath": "src/assets/images/projects/upwine.png"
+  },
+  "references": {
+    "site": "https://upwine.jp/",
+    "repository": "https://github.com/ryoohshima/upwine",
+    "repositoryVisibility": "private",
+    "confirmedFiles": [
+      "Debut/layout/theme.liquid",
+      "Debut/assets/theme.js",
+      "Debut/assets/theme.css",
+      "Debut/assets/top.js",
+      "Debut/assets/top.css"
+    ]
+  },
+  "pending": [
+    "担当範囲を確認し、必要なら説明文に追記する。",
+    "非公開リポジトリのためGitHubリンクはpayloadに含めていない。公開ページへの掲載要否を確認する。"
+  ],
+  "verification": {
+    "verifiedAt": "2026-12-04T22:34:59.109Z",
+    "fields": {
+      "title": true,
+      "description": true,
+      "url": true,
+      "skills": true
+    },
+    "production": {
+      "url": "https://ryoohshima.com/projects/upwine",
+      "checkedAt": "2026-12-04T22:40:02.771050+00:00",
+      "title": true,
+      "skills": true,
+      "image": true,
+      "homeAndListLinks": true
+    }
+  }
+}
